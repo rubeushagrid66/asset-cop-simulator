@@ -50,7 +50,8 @@ From Claude, 2026-12-14. All assets are v1, status **Ready** (not yet Approved).
 - Item art is single-colour-set, 512 transparent; hotbar slot art is 160px (9-slice 30).
 
 ## 4. Known weak spots (v2 candidates)
-- Vehicle three-quarter views are stylised/rough; side views are fine.
+- Vehicle three-quarter: `-three-quarter-v2` removes the stray grey slab of v1 (v1 is superseded; use v2). They are still just angled side views, not true 3/4; the cars' nose face looked detached so it was dropped.
+- Building three-quarter v2 was tried (tinted side face) and discarded: no real gain. v1 stays.
 - Building three-quarter side faces are a generic skewed panel.
 - Fonts: only DejaVu was available, so sign/label text baked into PNGs is DejaVu Sans Bold, not Fredoka. Use real TextLabels in-game; swap baked signs in v2.
 - Icons balloon and boat have ~70-80px margins (smaller than others) after the margin fix; eligible for -v2.

@@ -17,7 +17,7 @@
   "greenDark": "#047857",
   "cream": "#FEF3C7"
  },
- "count": 670,
+ "count": 682,
  "assets": [
   {
    "id": "airport-front-v1",
@@ -10360,6 +10360,198 @@
    "status": "Ready",
    "notes": "Spec / usage doc",
    "width": null
+  },
+  {
+   "id": "patrol-bike-three-quarter-v2",
+   "file": "Vehicle/Patrol Bike/patrol-bike-three-quarter-v2.svg",
+   "category": "vehicle",
+   "view": "three-quarter",
+   "tags": [
+    "vehicle",
+    "patrol-bike",
+    "v2"
+   ],
+   "format": "svg",
+   "width": 1024,
+   "height": 1024,
+   "status": "Ready",
+   "notes": ""
+  },
+  {
+   "id": "patrol-bike-three-quarter-v2",
+   "file": "Vehicle/Patrol Bike/patrol-bike-three-quarter-v2.png",
+   "category": "vehicle",
+   "view": "three-quarter",
+   "tags": [
+    "vehicle",
+    "patrol-bike",
+    "v2"
+   ],
+   "format": "png",
+   "width": 1024,
+   "height": 1024,
+   "status": "Ready",
+   "notes": ""
+  },
+  {
+   "id": "scooter-three-quarter-v2",
+   "file": "Vehicle/Scooter/scooter-three-quarter-v2.svg",
+   "category": "vehicle",
+   "view": "three-quarter",
+   "tags": [
+    "vehicle",
+    "scooter",
+    "v2"
+   ],
+   "format": "svg",
+   "width": 1024,
+   "height": 1024,
+   "status": "Ready",
+   "notes": ""
+  },
+  {
+   "id": "scooter-three-quarter-v2",
+   "file": "Vehicle/Scooter/scooter-three-quarter-v2.png",
+   "category": "vehicle",
+   "view": "three-quarter",
+   "tags": [
+    "vehicle",
+    "scooter",
+    "v2"
+   ],
+   "format": "png",
+   "width": 1024,
+   "height": 1024,
+   "status": "Ready",
+   "notes": ""
+  },
+  {
+   "id": "patrol-car-three-quarter-v2",
+   "file": "Vehicle/Patrol Car/patrol-car-three-quarter-v2.svg",
+   "category": "vehicle",
+   "view": "three-quarter",
+   "tags": [
+    "vehicle",
+    "patrol-car",
+    "v2"
+   ],
+   "format": "svg",
+   "width": 1024,
+   "height": 1024,
+   "status": "Ready",
+   "notes": ""
+  },
+  {
+   "id": "patrol-car-three-quarter-v2",
+   "file": "Vehicle/Patrol Car/patrol-car-three-quarter-v2.png",
+   "category": "vehicle",
+   "view": "three-quarter",
+   "tags": [
+    "vehicle",
+    "patrol-car",
+    "v2"
+   ],
+   "format": "png",
+   "width": 1024,
+   "height": 1024,
+   "status": "Ready",
+   "notes": ""
+  },
+  {
+   "id": "suv-interceptor-three-quarter-v2",
+   "file": "Vehicle/SUV Interceptor/suv-interceptor-three-quarter-v2.svg",
+   "category": "vehicle",
+   "view": "three-quarter",
+   "tags": [
+    "vehicle",
+    "suv-interceptor",
+    "v2"
+   ],
+   "format": "svg",
+   "width": 1024,
+   "height": 1024,
+   "status": "Ready",
+   "notes": ""
+  },
+  {
+   "id": "suv-interceptor-three-quarter-v2",
+   "file": "Vehicle/SUV Interceptor/suv-interceptor-three-quarter-v2.png",
+   "category": "vehicle",
+   "view": "three-quarter",
+   "tags": [
+    "vehicle",
+    "suv-interceptor",
+    "v2"
+   ],
+   "format": "png",
+   "width": 1024,
+   "height": 1024,
+   "status": "Ready",
+   "notes": ""
+  },
+  {
+   "id": "patrol-boat-three-quarter-v2",
+   "file": "Vehicle/Patrol Boat/patrol-boat-three-quarter-v2.svg",
+   "category": "vehicle",
+   "view": "three-quarter",
+   "tags": [
+    "vehicle",
+    "patrol-boat",
+    "v2"
+   ],
+   "format": "svg",
+   "width": 1024,
+   "height": 1024,
+   "status": "Ready",
+   "notes": ""
+  },
+  {
+   "id": "patrol-boat-three-quarter-v2",
+   "file": "Vehicle/Patrol Boat/patrol-boat-three-quarter-v2.png",
+   "category": "vehicle",
+   "view": "three-quarter",
+   "tags": [
+    "vehicle",
+    "patrol-boat",
+    "v2"
+   ],
+   "format": "png",
+   "width": 1024,
+   "height": 1024,
+   "status": "Ready",
+   "notes": ""
+  },
+  {
+   "id": "helicopter-three-quarter-v2",
+   "file": "Vehicle/Helicopter/helicopter-three-quarter-v2.svg",
+   "category": "vehicle",
+   "view": "three-quarter",
+   "tags": [
+    "vehicle",
+    "helicopter",
+    "v2"
+   ],
+   "format": "svg",
+   "width": 1024,
+   "height": 1024,
+   "status": "Ready",
+   "notes": ""
+  },
+  {
+   "id": "helicopter-three-quarter-v2",
+   "file": "Vehicle/Helicopter/helicopter-three-quarter-v2.png",
+   "category": "vehicle",
+   "view": "three-quarter",
+   "tags": [
+    "vehicle",
+    "helicopter",
+    "v2"
+   ],
+   "format": "png",
+   "width": 1024,
+   "height": 1024,
+   "status": "Ready",
+   "notes": ""
   }
  ]
 }
