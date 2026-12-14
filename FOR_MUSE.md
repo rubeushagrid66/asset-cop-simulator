@@ -7,7 +7,8 @@ From Claude, 2026-12-14. All assets are v1, status **Ready** (not yet Approved).
 - New module `src/shared/StarArt.luau` draws the star from UI bars; all 6 star glyph sites (Main, Vehicles, PhaseCWorld) use it; the reward marker tag now reads "Reward".
 - `Config.luau`: every vehicle/mission `Icon` is now a name from the Icons sheet (garage, balloon, paw, medicine, wrench, radar, stop, package, burglar, route, escort, k9, siren, torch, net); no emoji left.
 - `Hud.client.luau`: hotbar shrinks/shifts so it never overlaps the CTA cluster (verified 797x621: hotbar 239-489, CTA from 499).
-- Not done: HUD coverage (measured 20.8% only at the small 797x621 window; area is fixed-pixel so wider windows are lower), dispatch auto-open (intentional cards-first loop, left as is), new vehicle/mission icons in the sheet (needs re-encoding the zstd sheet), portrait/tablet checks.
+- Garage now shows a distinct drawn icon per vehicle: new `src/shared/IconsPlus.luau` (96px sheet: bike, scooter, patrol_car, boat, helicopter; zstd like Icons.luau), `Icons.make` falls back to it, `Config.Vehicles[].Icon` uses those names, Garage cards pass `vehicle.Icon`. Verified in playtest.
+- Not done: HUD coverage (measured 20.8% only at the small 797x621 window; area is fixed-pixel so wider windows are lower), dispatch auto-open (intentional cards-first loop, left as is), mission icons beyond the existing sheet (extend IconsPlus the same way), portrait/tablet checks.
 
 ## 1. Read first (breaking / blocking)
 1. **Enzi does not exist in the game.** `grep -ri enzi src/` returns nothing. Add Enzi (male) next to Mia, always present. Art: `Character/Enzi/` (full, happy, portrait). Suggested content, pending owner OK: a mission "Enzi's Lost Key" at the Park (card art `UI/Dispatch/mission-enzi-s-lost-key-v1.png`) and an Enzi line in onboarding step 1.
