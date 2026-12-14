@@ -76,3 +76,5 @@ From Claude, 2026-12-14. All assets are v1, status **Ready** (not yet Approved).
 | iPad Pro M5 13in landscape | 1375x1032 | 7.3% | none |
 Fix: short landscape (h<420) uses 3x2 tiles, one offer, hides 2x-coins and next-unlock chips.
 Still open: coverage is above the 16% gate on phones (portrait 27%, A06 28%); mockup-style slimming is not done. Mission-specific icons are not done.
+
+**Update 2026-12-14 (later):** iPhone 17 Pro landscape (750x381) coverage 23.8%. 16% gate is met on tablet/desktop only; phones cannot meet it without removing core controls (profile, hotbar, CTA, 6 menu tiles = ~20%). Mission icons: HarborPatrol=harbor, CoopBenny=team, AirportSuitcase=airport (IconsPlus sheet 2, 288x96, checksum 398705). All 16 missions now have distinct icons.
