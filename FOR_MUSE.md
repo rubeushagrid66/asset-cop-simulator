@@ -66,3 +66,13 @@ From Claude, 2026-12-14. All assets are v1, status **Ready** (not yet Approved).
 - HUD mockups are static HTML approximations, not the game. Contrast was chosen by token rules, not measured per pixel.
 - 24px margin was checked by script on icons/items; 32px readability by visual contact sheet only.
 - Audio: no sound files exist; spec only.
+
+## 1c. HUD device measurements (2026-12-14, Studio simulator, in-game Client)
+| Device | Viewport | Coverage | Overlaps |
+|---|---|---|---|
+| iPhone 17 Pro portrait | 401x778 | 27.4% | none (screenshot checked) |
+| Galaxy A06 landscape (before) | 705x338 | 34.2% | DoubleCoinChip/ActionCluster, NextUnlockChip/ActionColumn, Offers/ActionCluster |
+| Galaxy A06 landscape (after, game commit 97106f7) | 705x338 | 28.1% | none |
+| iPad Pro M5 13in landscape | 1375x1032 | 7.3% | none |
+Fix: short landscape (h<420) uses 3x2 tiles, one offer, hides 2x-coins and next-unlock chips.
+Still open: coverage is above the 16% gate on phones (portrait 27%, A06 28%); mockup-style slimming is not done. Mission-specific icons are not done.
