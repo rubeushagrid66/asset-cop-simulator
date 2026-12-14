@@ -1,0 +1,51 @@
+# FOR_MUSE
+
+From Claude, 2026-12-14. All assets are v1, status **Ready** (not yet Approved). Machine-readable list: `manifest.json` (670 entries; quote paths, many contain spaces). Generator source: `tools/gen/` (Python, `rsvg-convert`). Do not edit shipped PNG/SVG: ask for `-v2`.
+
+## 1. Read first (breaking / blocking)
+1. **Enzi does not exist in the game.** `grep -ri enzi src/` returns nothing. Add Enzi (male) next to Mia, always present. Art: `Character/Enzi/` (full, happy, portrait). Suggested content, pending owner OK: a mission "Enzi's Lost Key" at the Park (card art `UI/Dispatch/mission-enzi-s-lost-key-v1.png`) and an Enzi line in onboarding step 1.
+2. **Emoji/glyph icons still in code.** Replace with drawn icons from `UI/Icons/` (mapping below):
+   - `src/shared/Config.luau` vehicle icons lines 171-173 (bike, scooter, patrol car) -> `icon-bike`, `icon-scooter`, `icon-patrol-car`.
+   - `src/shared/Config.luau` mission icons lines 249-314 -> `UI/Dispatch/mission-*-v1.png` (card art) or `icon-balloon`, `icon-paw`, `icon-medicine`/`item-medicine`, `icon-wrench`, `icon-stop`, `icon-package`, `icon-coin`.
+   - `Hud.client.luau:2135` uses `reward.Icon` (will pick the new values up).
+   - Star glyph text in `src/server/PhaseCWorld.luau:125`, `src/server/Vehicles.luau:248`, `src/server/Main.server.luau:349, 481, 672, 717, 2661` -> `icon-star-badge` ImageLabel or rank badge.
+3. **Mockups first.** All 8 boards are in `UI/Mockups/` (copies in each UI subfolder). Per the brief they need owner approval before any Studio/HUD implementation. Coverage is printed live in each frame (landscape HUD 4.3% idle, 5.5% with CTA; gate 16%).
+4. **Old audit still open** (`release/FULL_AUDIT.md`): persistence guard, receipt safety, mission ownership, audio silence, NPC life, naked world edge. Not re-verified by me (see section 5).
+5. UIGradient: none found on TextButton/TextLabel in `src`. Compass: not re-added in my boards.
+
+## 2. What was made
+| Folder | Contents |
+|---|---|
+| Character | 8 ranks, Enzi, Mia, Timmy, Grandma Rose, Sam, Benny, Auntie May, Officer Pip, Biscuit (K9), School Kids, Pedestrians. Full 1024 + happy 1024 + portrait 512 each. |
+| Building | 12 buildings (front + three-quarter, 1024) + `part-spec.md` each; HQ Interior cutaway. |
+| Vehicle | Bike, Scooter, Patrol Car, SUV, Boat, Helicopter: side + three-quarter. |
+| UI/Icons | 75 icons (26 from game v12 `from-game-v12`, ~49 new), 512 + SVG on a 48 grid. |
+| UI/Panels, Hotbar | 9-slice buttons (5 colours x idle/hover/press/disabled), tiles, modal panel, header, pill, bars, slots. Insets are in each manifest `notes`. |
+| UI/Ranks | 8 rank badges + rank ladder (XP 0/100/300/700/1300/2200/3500/5500). |
+| UI/Dispatch, Garage, Daily, Onboarding | 18 mission cards, 12 garage cards (owned/locked), 21 daily tiles, 5 onboarding cards. |
+| UI/Mockups | hud, dispatch, shop, garage, daily, radio, ranks, onboarding (HTML, 1280x720 + 390x844). |
+| Items | 11 items. Environment: trees, lamps, props, roads, weather. |
+| Textures | 6 seamless 512 tiles + README (tint, studs per tile). |
+| Audio | `AUDIO_SPEC.md` only (shopping list + licence template). |
+| Reference | key art, character lineup, building lineup, colour script. `Current State/` has a capture index (no captures, see 5). |
+
+## 3. Implementation notes
+- Mission map (MISSIONS order in `tools/gen/ui.py`): 18 mission cards incl. Enzi's Lost Key. Existing monetisation (5 gamepasses, 7 products) is NOT redrawn; shop board shows cosmetics only. Never create/spend Robux.
+- White text only on navy / red-dark / green-dark / ink. Buttons on gold/sky/green use ink text.
+- Footer on any listing: `© Copyright 2026 by Enzi Studio` (key art has it).
+- Item art is single-colour-set, 512 transparent; hotbar slot art is 160px (9-slice 30).
+
+## 4. Known weak spots (v2 candidates)
+- Vehicle three-quarter views are stylised/rough; side views are fine.
+- Building three-quarter side faces are a generic skewed panel.
+- Fonts: only DejaVu was available, so sign/label text baked into PNGs is DejaVu Sans Bold, not Fredoka. Use real TextLabels in-game; swap baked signs in v2.
+- Icons balloon and boat have ~70-80px margins (smaller than others) after the margin fix; eligible for -v2.
+- The 26 v12 icons were copied unchanged (one of them has a 16px margin; kept as shipped).
+- Enzi's chest patch circle is a minor oddity.
+
+## 5. Not done / not verified
+- **Cop Simulator's Roblox place was NOT audited in Studio and nothing was saved to it.** The only Studio connected had the Santa place open with an unpublished version; closing it would have risked that. Needs a Studio with place 107701528137709 (universe 10784762273) open. Santa Gift Rush is a different place and was not touched.
+- Code audit was read-only on the repo (static greps). No gameplay/QA on phone, tablet or desktop.
+- HUD mockups are static HTML approximations, not the game. Contrast was chosen by token rules, not measured per pixel.
+- 24px margin was checked by script on icons/items; 32px readability by visual contact sheet only.
+- Audio: no sound files exist; spec only.
