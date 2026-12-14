@@ -13,6 +13,13 @@ From Claude, 2026-12-14. All assets are v1, status **Ready** (not yet Approved).
 4. **Old audit still open** (`release/FULL_AUDIT.md`): persistence guard, receipt safety, mission ownership, audio silence, NPC life, naked world edge. Not re-verified by me (see section 5).
 5. UIGradient: none found on TextButton/TextLabel in `src`. Compass: not re-added in my boards.
 
+## 1b. Live HUD measurements (playtest, 797x621 landscape)
+- HUD coverage **20.8%** vs the 16% gate (before any panel is open). Biggest blocks: ActionColumn (Shop/Gifts/Garage/Daily/Radio/Ranks, 126x222), ActionCluster, Hotbar, Offers (Starter pack, 2x Coins).
+- **Overlap:** Hotbar slot 4 (Cuffs) sits under the Wail button of ActionCluster (about 24px).
+- Dispatch panel opens by itself at start and dims the world; consider opening it only on tap.
+- Offers/2x-coins chips on the right edge crowd the top right; candidates to fold into Shop.
+- Captures in `Reference/Current State/`. Portrait/desktop not measured.
+
 ## 2. What was made
 | Folder | Contents |
 |---|---|
@@ -45,6 +52,7 @@ From Claude, 2026-12-14. All assets are v1, status **Ready** (not yet Approved).
 
 ## 5. Not done / not verified
 - **Studio audit (place 107701528137709, opened by the owner 2026-12-14), read-only, no changes made:** script sizes match the game repo byte for byte (Hud 147792, Main 199469, Config 20738, Icons 174216, Vehicles 26132, PhaseCWorld 15067), so repo and Studio are in sync. Confirmed in Studio: 26 `Icon =` entries in `Config`, of which the vehicle and mission ones are emoji (some render blank in the console, e.g. Boat, Heli); star glyph in `Main`, `PhaseCWorld`, `Vehicles`; zero UIGradient on text objects; zero emoji in live TextLabels at edit time; "enzi" appears in no script. Workspace is nearly empty at edit time (world is built at runtime), so no visual or NPC audit was possible without a playtest, which I did not run.
+- Portrait and tablet HUD were not measured (device simulator not reachable from playtest client).
 - Code audit was read-only on the repo (static greps). No gameplay/QA on phone, tablet or desktop.
 - HUD mockups are static HTML approximations, not the game. Contrast was chosen by token rules, not measured per pixel.
 - 24px margin was checked by script on icons/items; 32px readability by visual contact sheet only.
